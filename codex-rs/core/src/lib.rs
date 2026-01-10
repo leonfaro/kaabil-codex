@@ -18,6 +18,7 @@ mod compact_remote;
 pub use codex_thread::CodexThread;
 pub use codex_thread::ThreadConfigSnapshot;
 mod agent;
+mod agent_personas;
 mod codex_delegate;
 mod command_safety;
 pub mod config;
