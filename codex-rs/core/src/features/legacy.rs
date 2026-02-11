@@ -9,6 +9,11 @@ struct Alias {
 }
 
 const ALIASES: &[Alias] = &[
+    // Kaabil compatibility alias: old feature key that enabled collab workflows.
+    Alias {
+        legacy_key: "agent_orchestration",
+        feature: Feature::Collab,
+    },
     Alias {
         legacy_key: "connectors",
         feature: Feature::Apps,
@@ -20,6 +25,11 @@ const ALIASES: &[Alias] = &[
     Alias {
         legacy_key: "experimental_use_unified_exec_tool",
         feature: Feature::UnifiedExec,
+    },
+    // Upstream renamed this flag.
+    Alias {
+        legacy_key: "hierarchical_agents",
+        feature: Feature::ChildAgentsMd,
     },
     Alias {
         legacy_key: "experimental_use_freeform_apply_patch",

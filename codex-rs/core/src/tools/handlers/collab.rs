@@ -94,6 +94,8 @@ mod spawn {
     struct SpawnAgentArgs {
         message: String,
         agent_type: Option<AgentRole>,
+        #[serde(default)]
+        persona: Option<String>,
     }
 
     #[derive(Debug, Serialize)]
@@ -109,6 +111,7 @@ mod spawn {
     ) -> Result<ToolOutput, FunctionCallError> {
         let args: SpawnAgentArgs = parse_arguments(&arguments)?;
         let agent_role = args.agent_type.unwrap_or(AgentRole::Default);
+        let persona = args.persona;
         let prompt = args.message;
         if prompt.trim().is_empty() {
             return Err(FunctionCallError::RespondToModel(
@@ -138,6 +141,11 @@ mod spawn {
             turn.as_ref(),
             child_depth,
         )?;
+        config.developer_instructions = crate::agent_personas::with_subagent_instructions(
+            config.developer_instructions.as_deref(),
+            persona.as_deref(),
+            session.conversation_id,
+        );
         agent_role
             .apply_to_config(&mut config)
             .map_err(FunctionCallError::RespondToModel)?;

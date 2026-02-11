@@ -14,49 +14,49 @@ If you want Codex in your code editor (VS Code, Cursor, Windsurf), <a href="http
 This is an experimental fork of Codex CLI built and maintained by Kaabil for its own development purposes.
 It is not the official Codex distribution provided by OpenAI. Use at your own risk.
 
-Versioning follows upstream with a `-kaabil.N` suffix (example: `0.80.0-kaabil.0`).
+Versioning follows upstream with a `-kaabil.N` suffix (example: `0.98.0-kaabil.0`).
 To bump to a newer upstream release, run `./scripts/bump-kaabil-version.sh --upstream <version>`
-or `./scripts/bump-kaabil-version.sh --auto` to fetch the latest npm release.
+or `./scripts/bump-kaabil-version.sh --auto` to fetch the latest upstream `rust-v*` tag.
 
 ## Quickstart
 
-### Installing and running Codex CLI
-
-Install globally with your preferred package manager:
+### Kaabil local setup (from source)
 
 ```shell
-# Install using npm
-npm install -g @openai/codex
+# Clone
+git clone https://github.com/shrey16/kaabil-codex.git
+cd kaabil-codex
 ```
+
+Build and install the Rust CLI:
 
 ```shell
-# Install using Homebrew
-brew install --cask codex
+cargo install --path codex-rs/cli --locked
 ```
 
-Then simply run `codex` to get started.
+Optional alias for explicit command name:
 
-<details>
-<summary>You can also go to the <a href="https://github.com/openai/codex/releases/latest">latest GitHub Release</a> and download the appropriate binary for your platform.</summary>
+```shell
+ln -s ~/.cargo/bin/codex ~/.local/bin/kaabil-codex
+```
 
-Each GitHub Release contains many executables, but in practice, you likely want one of these:
+Create config at `~/.kaabil-codex/config.toml` (or set `CODEX_HOME`), for example:
 
-- macOS
-  - Apple Silicon/arm64: `codex-aarch64-apple-darwin.tar.gz`
-  - x86_64 (older Mac hardware): `codex-x86_64-apple-darwin.tar.gz`
-- Linux
-  - x86_64: `codex-x86_64-unknown-linux-musl.tar.gz`
-  - arm64: `codex-aarch64-unknown-linux-musl.tar.gz`
+```toml
+model = "gpt-5.3-codex"
 
-Each archive contains a single entry with the platform baked into the name (e.g., `codex-x86_64-unknown-linux-musl`), so you likely want to rename it to `codex` after extracting it.
+[features]
+collab = true
+collaboration_modes = true
+# Legacy compatibility:
+# agent_orchestration = true
+```
 
-</details>
+Run `codex` (or `kaabil-codex`) to start.
 
-### Using Codex with your ChatGPT plan
+### Using your ChatGPT plan
 
-Run `codex` and select **Sign in with ChatGPT**. We recommend signing into your ChatGPT account to use Codex as part of your Plus, Pro, Team, Edu, or Enterprise plan. [Learn more about what's included in your ChatGPT plan](https://help.openai.com/en/articles/11369540-codex-in-chatgpt).
-
-You can also use Codex with an API key, but this requires [additional setup](https://developers.openai.com/codex/auth#sign-in-with-an-api-key).
+Run `codex` and select **Sign in with ChatGPT** to use your Plus/Pro/Team/Edu/Enterprise plan.
 
 ## Docs
 

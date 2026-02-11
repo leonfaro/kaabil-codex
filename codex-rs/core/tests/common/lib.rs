@@ -9,7 +9,9 @@ use codex_core::config::ConfigBuilder;
 use codex_core::config::ConfigOverrides;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use regex_lite::Regex;
+use std::path::Path;
 use std::path::PathBuf;
+use std::process::Command;
 
 pub mod process;
 pub mod responses;
@@ -212,7 +214,35 @@ pub fn format_with_current_shell_display_non_login(command: &str) -> String {
 }
 
 pub fn stdio_server_bin() -> Result<String, CargoBinError> {
-    codex_utils_cargo_bin::cargo_bin("test_stdio_server").map(|p| p.to_string_lossy().to_string())
+    match codex_utils_cargo_bin::cargo_bin("test_stdio_server") {
+        Ok(path) => Ok(path.to_string_lossy().to_string()),
+        Err(_) => {
+            let _ = ensure_rmcp_stdio_test_server_built();
+            codex_utils_cargo_bin::cargo_bin("test_stdio_server")
+                .map(|p| p.to_string_lossy().to_string())
+        }
+    }
+}
+
+fn ensure_rmcp_stdio_test_server_built() -> std::io::Result<()> {
+    let manifest_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let workspace_root = manifest_dir.parent().unwrap_or(manifest_dir);
+    let status = Command::new("cargo")
+        .arg("build")
+        .arg("-p")
+        .arg("codex-rmcp-client")
+        .arg("--bin")
+        .arg("test_stdio_server")
+        .current_dir(workspace_root)
+        .status()?;
+
+    if status.success() {
+        Ok(())
+    } else {
+        Err(std::io::Error::other(format!(
+            "cargo build failed with status: {status}"
+        )))
+    }
 }
 
 pub mod fs_wait {

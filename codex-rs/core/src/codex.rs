@@ -278,6 +278,7 @@ impl Codex {
         {
             config.features.disable(Feature::Collab);
         }
+        let is_subagent_source = matches!(&session_source, SessionSource::SubAgent(_));
 
         let enabled_skills = loaded_skills.enabled_skills();
         let user_instructions = get_user_instructions(&config, Some(&enabled_skills)).await;
@@ -311,6 +312,12 @@ impl Codex {
             .clone()
             .or_else(|| conversation_history.get_base_instructions().map(|s| s.text))
             .unwrap_or_else(|| model_info.get_model_instructions(config.personality));
+        let base_instructions = if config.features.enabled(Feature::Collab) && !is_subagent_source {
+            crate::agent_personas::with_orchestrator_instructions(Some(base_instructions.as_str()))
+                .unwrap_or(base_instructions)
+        } else {
+            base_instructions
+        };
 
         // Respect thread-start tools. When missing (resumed/forked threads), read from the db
         // first, then fall back to rollout-file tools.

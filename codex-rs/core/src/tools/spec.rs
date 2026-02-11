@@ -466,6 +466,14 @@ fn create_spawn_agent_tool() -> ToolSpec {
             )),
         },
     );
+    properties.insert(
+        "persona".to_string(),
+        JsonSchema::String {
+            description: Some(
+                "Optional free-form persona text to specialize the spawned agent.".to_string(),
+            ),
+        },
+    );
 
     ToolSpec::Function(ResponsesApiTool {
         name: "spawn_agent".to_string(),

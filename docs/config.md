@@ -1,39 +1,55 @@
 # Configuration
 
-For basic configuration instructions, see [this documentation](https://developers.openai.com/codex/config-basic).
+Kaabil Codex reads user configuration from `~/.kaabil-codex/config.toml` (or from `CODEX_HOME` if set).
 
-For advanced configuration instructions, see [this documentation](https://developers.openai.com/codex/config-advanced).
+For upstream Codex config concepts and full key reference, see:
 
-For a full configuration reference, see [this documentation](https://developers.openai.com/codex/config-reference).
+- https://developers.openai.com/codex/config-basic
+- https://developers.openai.com/codex/config-advanced
+- https://developers.openai.com/codex/config-reference
+
+## Kaabil compatibility keys
+
+Kaabil keeps backward compatibility with older fork configs:
+
+- `agent_orchestration` is accepted as a legacy alias and maps to collab enablement.
+- `hierarchical_agents` is accepted as a legacy alias for `child_agents_md`.
+
+Recommended 0.98-style feature keys:
+
+```toml
+[features]
+collab = true
+collaboration_modes = true
+```
+
+If you still use old configs, this also works:
+
+```toml
+[features]
+agent_orchestration = true
+```
 
 ## Agent orchestration
 
-For the kaabil-codex multi-agent orchestration feature, see `docs/agent-orchestration.md`.
+For Kaabil's multi-agent orchestration details and usage, see `docs/agent-orchestration.md`.
 
-## Connecting to MCP servers
+## MCP servers
 
-Codex can connect to MCP servers configured in `~/.codex/config.toml`. See the configuration reference for the latest MCP server options:
-
-- https://developers.openai.com/codex/config-reference
+Configure MCP servers in `~/.kaabil-codex/config.toml` using `[mcp_servers.<name>]` blocks.
 
 ## Apps (Connectors)
 
-Use `$` in the composer to insert a ChatGPT connector; the popover lists accessible
-apps. The `/apps` command lists available and installed apps. Connected apps appear first
-and are labeled as connected; others are marked as can be installed.
+Use `$` in the composer to insert a ChatGPT connector. The `/apps` command lists available and installed apps.
 
 ## Notify
 
-Codex can run a notification hook when the agent finishes a turn. See the configuration reference for the latest notification settings:
-
-- https://developers.openai.com/codex/config-reference
+Codex can run a notification hook when the agent finishes a turn.
 
 ## JSON Schema
 
-The generated JSON Schema for `config.toml` lives at `codex-rs/core/config.schema.json`.
+The generated schema for `config.toml` is at `codex-rs/core/config.schema.json`.
 
 ## Notices
 
-Codex stores "do not show again" flags for some UI prompts under the `[notice]` table.
-
-Ctrl+C/Ctrl+D quitting uses a ~1 second double-press hint (`ctrl + c again to quit`).
+Prompt-dismissal flags are stored under `[notice]`.
